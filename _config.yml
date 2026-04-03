@@ -1,0 +1,6 @@
+title: "Auditing DeepCDR"
+description: "Data integrity bugs in cancer drug response prediction"
+theme: jekyll-theme-cayman
+baseurl: "/deepcdr-audit"
+url: "https://shabtai.github.io"
+markdown: kramdown
