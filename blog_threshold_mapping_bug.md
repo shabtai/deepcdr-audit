@@ -132,11 +132,11 @@ Any project that downloaded DeepCDR's data directory and used the IC50 matrix fo
 
 ## How We Found It
 
-We used semantic enrichment to profile the dataset. The enricher processed 38,184 columns across 11 files — including the 34,674-column binary mutation matrix — reducing them to 112 representative columns for analysis in 31 minutes.
+We used Natural Joints to profile the dataset. Natural Joints processed 38,184 columns across 11 files — including the 34,674-column binary mutation matrix — reducing them to 112 representative columns for analysis in 31 minutes.
 
 We then ran a parallel audit: three auditors working blind (without enrichment) and three working with the full semantic layer. The blind auditors found the duplicate drugs and noted the contradictory IC50 values, but they didn't investigate the threshold file's behavior. The enriched auditors, armed with the enrichment's description of what the threshold values mean ("standard IC50 threshold values used to determine drug sensitivity or resistance"), traced the full chain from threshold file → dict overwrite → conflicting labels.
 
-Separately, the enricher's automated fact-checking module flagged 25 factual errors in the drug reference data — including that **Cisplatin's PubChem ID points to Transplatin**, the biologically inactive isomer. This means the molecular graph features for one of the most important chemotherapy drugs in the world encode the wrong molecule. That finding, along with 3 other wrong PubChem CIDs, 3 invalid SMILES strings, and 12 wrong target annotations, compounds the threshold mapping bug: not only are labels contradictory for 15 drugs, but structural features are wrong for 10 drugs.
+Separately, Natural Joints's automated fact-checking module flagged 25 factual errors in the drug reference data — including that **Cisplatin's PubChem ID points to Transplatin**, the biologically inactive isomer. This means the molecular graph features for one of the most important chemotherapy drugs in the world encode the wrong molecule. That finding, along with 3 other wrong PubChem CIDs, 3 invalid SMILES strings, and 12 wrong target annotations, compounds the threshold mapping bug: not only are labels contradictory for 15 drugs, but structural features are wrong for 10 drugs.
 
 ## The Fix
 
@@ -172,7 +172,7 @@ This bug is invisible at every level of standard ML development practice:
 
 The bug lives in the gap between what the data **means** and what the code **does with it**. The threshold file has two entries for JQ1 with opposite signs. The IC50 matrix has two sets of values from different screens. The code stitches them together through a PubChem ID that doesn't distinguish between screens. Understanding why this is wrong requires knowing that IC50 thresholds are screen-specific, that the same PubChem ID can have different IC50 distributions across screens, and that a sensitivity label should only be computed from matching threshold-value pairs.
 
-This is exactly what semantic enrichment catches. The enricher understands that IC50_thred.txt contains "threshold values used to determine drug sensitivity or resistance," that GDSC_IC50.csv contains "log-transformed IC50 concentrations," and that the Drug_list maps drug IDs to PubChem compound identifiers. An auditor reading these descriptions immediately sees the chain: threshold → classification → which values it applies to → whether the screens match.
+This is exactly what Natural Joints catches. Natural Joints understands that IC50_thred.txt contains "threshold values used to determine drug sensitivity or resistance," that GDSC_IC50.csv contains "log-transformed IC50 concentrations," and that the Drug_list maps drug IDs to PubChem compound identifiers. An auditor reading these descriptions immediately sees the chain: threshold → classification → which values it applies to → whether the screens match.
 
 Without that context, the threshold file is just 265 numbers with drug names. The IC50 matrix is just 266 rows of floating-point values. The drug list is just an ID mapping table. The bug is invisible because the data's meaning is invisible.
 
@@ -215,8 +215,8 @@ for n, vs in name_vals.items():
         print(f'{n}: {vs[0]:+.3f} vs {vs[1]:+.3f} (diff={abs(vs[0]-vs[1]):.3f})')
 "
 
-# Run semantic enrichment + fact-check
-pip install semantic-enricher
-semantic-enricher enrich data/ -v
-semantic-enricher fact-check data/ -v
+# Run Natural Joints + fact-check
+# Install from naturaljoints.ai
+natural-joints enrich data/ -v
+natural-joints fact-check data/ -v
 ```

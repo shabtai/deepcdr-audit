@@ -2,7 +2,7 @@
 
 ## Summary
 
-We ran an automated semantic enrichment and fact-check on a widely used cancer pharmacogenomics dataset. The fact-checker flagged that **Cisplatin — one of the most prescribed chemotherapy drugs in the world — is mapped to the wrong PubChem compound ID**. The ID in the dataset points to Transplatin, the biologically inactive trans isomer, not Cisplatin, the active cis isomer used to treat cancer.
+We ran an automated Natural Joints and fact-check on a widely used cancer pharmacogenomics dataset. The fact-checker flagged that **Cisplatin — one of the most prescribed chemotherapy drugs in the world — is mapped to the wrong PubChem compound ID**. The ID in the dataset points to Transplatin, the biologically inactive trans isomer, not Cisplatin, the active cis isomer used to treat cancer.
 
 This mapping error propagates through the drug's molecular graph features. Any model trained on this dataset that uses chemical structure to predict drug response has learned the structural features of the wrong molecule for Cisplatin. The dataset has been downloaded and reused by dozens of published papers.
 
@@ -26,7 +26,7 @@ The difference matters because models like DeepCDR encode drug structure as a mo
 
 ## How We Found It
 
-We used [semantic-enricher](https://github.com/rantene/semantic-enricher) to profile and enrich the dataset, then ran its fact-checking module. The fact-checker identifies concept-grain reference tables (tables where each row is a named real-world entity with verifiable attributes) and validates the entries against domain knowledge.
+We used [natural-joints](https://naturaljoints.ai) to profile and enrich the dataset, then ran its fact-checking module. The fact-checker identifies concept-grain reference tables (tables where each row is a named real-world entity with verifiable attributes) and validates the entries against domain knowledge.
 
 The drug list table was selected as a concept-grain table. The fact-checker verified each drug's attributes:
 
@@ -104,7 +104,7 @@ The error is trivial to check — look up CID 84691 on PubChem and you'll see "T
 3. The dataset is treated as a given — downloaded from a trusted source (GDSC) and used as-is.
 4. Cisplatin's IC50 values are real measurements of real Cisplatin. The error is only in the structural metadata.
 
-This is what semantic enrichment catches. The enricher profiles every column, understands that PubChem CIDs are chemical compound identifiers, and validates them against known chemistry. The fact-checker flagged 25 errors in a 266-row drug reference table — a 9.4% error rate in a dataset used by dozens of published models.
+This is what Natural Joints catches. Natural Joints profiles every column, understands that PubChem CIDs are chemical compound identifiers, and validates them against known chemistry. The fact-checker flagged 25 errors in a 266-row drug reference table — a 9.4% error rate in a dataset used by dozens of published models.
 
 The fix is simple: correct the 4 wrong PubChem CIDs, fix the 4 invalid SMILES strings, and regenerate the molecular graph features. But the models already trained on wrong features would need to be retrained.
 
@@ -197,9 +197,9 @@ for row in reader:
         print(f'https://pubchem.ncbi.nlm.nih.gov/compound/441203')
 "
 
-# Run semantic enrichment + fact-check
-semantic-enricher enrich ./data -v
-semantic-enricher fact-check ./data -v
+# Run Natural Joints + fact-check
+natural-joints enrich ./data -v
+natural-joints fact-check ./data -v
 ```
 
 ## Disclosure

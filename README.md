@@ -12,4 +12,4 @@ Automated audit of [DeepCDR](https://github.com/kimmo1019/DeepCDR) cancer drug r
 
 ## Method
 
-Audit performed using [semantic-enricher](https://github.com/rantene/semantic-enricher) — automated semantic enrichment, code audit, and fact-checking.
+Audit performed using [natural-joints](https://naturaljoints.ai) — automated Natural Joints, code audit, and fact-checking.

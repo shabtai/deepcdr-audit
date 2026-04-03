@@ -5,7 +5,7 @@ title: "Auditing DeepCDR: Data Bugs in Cancer Drug Response Prediction"
 
 # Auditing DeepCDR: Data Bugs in Cancer Drug Response Prediction
 
-An automated semantic enrichment audit of [DeepCDR](https://github.com/kimmo1019/DeepCDR) (Liu et al., Bioinformatics 2020) — a widely used cancer drug response prediction model — uncovered critical data integrity issues in the underlying GDSC dataset.
+An automated Natural Joints audit of [DeepCDR](https://github.com/kimmo1019/DeepCDR) (Liu et al., Bioinformatics 2020) — a widely used cancer drug response prediction model — uncovered critical data integrity issues in the underlying GDSC dataset.
 
 ## Findings
 
@@ -21,7 +21,7 @@ The drug reference table maps Cisplatin — one of the most prescribed chemother
 
 ## Method
 
-We used [semantic-enricher](https://github.com/rantene/semantic-enricher) to:
+We used [natural-joints](https://naturaljoints.ai) to:
 
 1. **Enrich** the dataset — profiled 38,184 columns across 11 files, reduced to 112 representative columns, resolved 100% in 31 minutes
 2. **Audit** the analysis code — 6 parallel auditors (3 blind, 3 with enrichment context) found 17 issues
@@ -65,10 +65,10 @@ for row in csv.reader(open('data/GDSC/1.Drug_listMon Jun 24 09_00_55 2019.csv'))
         print(f'Correct CID: 441203 (Cisplatin)')
 "
 
-# Run semantic enrichment + fact-check
-pip install semantic-enricher
-semantic-enricher enrich data/ -v
-semantic-enricher fact-check data/ -v
+# Run Natural Joints + fact-check
+# Install from naturaljoints.ai
+natural-joints enrich data/ -v
+natural-joints fact-check data/ -v
 ```
 
 ## Disclosure
@@ -77,4 +77,4 @@ We have not contacted the DeepCDR authors or GDSC database maintainers before pu
 
 ---
 
-*Audit conducted April 2026 using [semantic-enricher](https://github.com/rantene/semantic-enricher).*
+*Audit conducted April 2026 using [natural-joints](https://naturaljoints.ai).*
