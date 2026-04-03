@@ -26,7 +26,7 @@ The difference matters because models like DeepCDR encode drug structure as a mo
 
 ## How We Found It
 
-We used [natural-joints](https://naturaljoints.ai) to profile and enrich the dataset, then ran its fact-checking module. The fact-checker identifies concept-grain reference tables (tables where each row is a named real-world entity with verifiable attributes) and validates the entries against domain knowledge.
+We used [natural-joints](https://natural-joints.com) to profile and enrich the dataset, then ran its fact-checking module. The fact-checker identifies concept-grain reference tables (tables where each row is a named real-world entity with verifiable attributes) and validates the entries against domain knowledge.
 
 The drug list table was selected as a concept-grain table. The fact-checker verified each drug's attributes:
 

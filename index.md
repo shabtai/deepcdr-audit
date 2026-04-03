@@ -21,7 +21,7 @@ The drug reference table maps Cisplatin — one of the most prescribed chemother
 
 ## Method
 
-We used [natural-joints](https://naturaljoints.ai) to:
+We used [natural-joints](https://natural-joints.com) to:
 
 1. **Enrich** the dataset — profiled 38,184 columns across 11 files, reduced to 112 representative columns, resolved 100% in 31 minutes
 2. **Audit** the analysis code — 6 parallel auditors (3 blind, 3 with enrichment context) found 17 issues
@@ -66,7 +66,7 @@ for row in csv.reader(open('data/GDSC/1.Drug_listMon Jun 24 09_00_55 2019.csv'))
 "
 
 # Run Natural Joints + fact-check
-# Install from naturaljoints.ai
+# Install from natural-joints.com
 natural-joints enrich data/ -v
 natural-joints fact-check data/ -v
 ```
@@ -77,4 +77,4 @@ We have not contacted the DeepCDR authors or GDSC database maintainers before pu
 
 ---
 
-*Audit conducted April 2026 using [natural-joints](https://naturaljoints.ai).*
+*Audit conducted April 2026 using [natural-joints](https://natural-joints.com).*

@@ -216,7 +216,7 @@ for n, vs in name_vals.items():
 "
 
 # Run Natural Joints + fact-check
-# Install from naturaljoints.ai
+# Install from natural-joints.com
 natural-joints enrich data/ -v
 natural-joints fact-check data/ -v
 ```
